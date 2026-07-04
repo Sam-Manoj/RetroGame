@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    background: #050510; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden; 
+}
+
+#gameWrapper {
+    width: 100%;
+    height: 100%;
+    max-width: 500px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+#gameArea {
+    width: 100%;
+    height: 100%;
+    max-height: 800px;
+    aspect-ratio: 9 / 16; 
+    background: #111122; 
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #333;
+    box-shadow: 0 0 40px rgba(139, 0, 0, 0.3);
+}
+
+/* --- The Canvas Angel --- */
+#angelCanvas {
+    width: 42px; /* Scaled size for the game screen */
+    height: 42px;
+    position: absolute;
+    left: 15%;
+    top: 40%;
+    z-index: 5;
+    
+    /* Ensure the browser scales the canvas without blurring */
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* --- Thorns --- */
+.thorn {
+    position: absolute;
+    width: 15%; 
+    min-width: 40px;
+    background: #3a0000; 
+    border-left: 2px solid #6b0000;
+    border-right: 2px solid #1a0000;
+    z-index: 4;
+}
+
+.thorn::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    height: 20px;
+    background: inherit;
+}
+.thorn.top::after {
+    bottom: -15px;
+    clip-path: polygon(0 0, 25% 100%, 50% 0, 75% 100%, 100% 0);
+}
+.thorn.bottom::after {
+    top: -15px;
+    clip-path: polygon(0 100%, 25% 0, 50% 100%, 75% 0, 100% 100%);
+}
+
+/* --- UI --- */
+#score {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 2rem;
+    z-index: 10;
+    text-shadow: 4px 4px 0 #000;
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    text-align: center;
+    padding: 20px;
+}
+
+#title {
+    color: #ff5555;
+    font-size: clamp(16px, 5vw, 24px);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 #550000;
+}
+
+#subtitle {
+    font-size: clamp(8px, 2.5vw, 12px);
+    color: #aaa;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+button {
+    padding: 15px 30px;
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #555;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:active {
+    background: #fff;
+    color: #000;
+}
